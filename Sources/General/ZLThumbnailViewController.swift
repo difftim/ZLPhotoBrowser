@@ -1568,6 +1568,13 @@ extension ZLThumbnailViewController: UICollectionViewDataSource, UICollectionVie
             if !uiConfig.sortAscending {
                 row -= self.offset
             }
+
+            // Visible index paths can briefly outlive the data source after a limited-library
+            // change reloads photos, so skip rows the data source no longer has.
+            guard self.arrDataSources.indices ~= row else {
+                return
+            }
+
             let m = self.arrDataSources[row]
             
             let arrSel = (self.navigationController as? ZLImageNavController)?.arrSelectedModels ?? []
